@@ -1,0 +1,76 @@
+{"id": 1, "title": "App crashes on startup with KeyError: 'config'", "body": "After upgrading to 2.3 the app exits immediately. Traceback ends with KeyError: 'config' in loader.py line 42. Worked on 2.2.", "label": "bug", "dup_of": null}
+{"id": 2, "title": "Login returns 500 when password contains unicode", "body": "Posting a password with an emoji to /login gives Internal Server Error. Plain ASCII works. Logs show UnicodeEncodeError.", "label": "bug", "dup_of": null}
+{"id": 3, "title": "Memory leak in background worker", "body": "Worker memory grows by about 50MB per hour and never drops. Heap dump shows a growing list of Task objects.", "label": "bug", "dup_of": null}
+{"id": 4, "title": "CSV export drops the last row", "body": "Exporting 100 rows produces a file with 99 rows. Off by one in the writer loop, I think.", "label": "bug", "dup_of": null}
+{"id": 5, "title": "Dark mode toggle does nothing on Safari", "body": "Clicking the toggle in settings has no effect on Safari 17. Works on Chrome and Firefox.", "label": "bug", "dup_of": null}
+{"id": 6, "title": "Race condition when two users save the same document", "body": "Both saves return 200 but one change is silently lost. Reproduced with two browser tabs.", "label": "bug", "dup_of": null}
+{"id": 7, "title": "Timezone shown incorrectly in the calendar widget", "body": "Events display one hour early after the DST change. Server stores UTC correctly.", "label": "bug", "dup_of": null}
+{"id": 8, "title": "Why does pagination return duplicate items?", "body": "Page 2 repeats the last two items of page 1 when sorting by created_at. Looks like a tie-breaking problem.", "label": "bug", "dup_of": null}
+{"id": 9, "title": "TypeError: NoneType has no attribute 'strip' in parse_header", "body": "Calling parse_header with an empty Content-Type header raises TypeError instead of returning defaults.", "label": "bug", "dup_of": null}
+{"id": 10, "title": "File upload fails above 10MB with no error message", "body": "Uploads over 10MB hang at 100% and then the request times out. Expected a clear 413 error.", "label": "bug", "dup_of": null}
+{"id": 11, "title": "Regression: search is much slower in 3.1", "body": "The same query took 200ms in 3.0 and now takes 4s. Profiling points to the new regex normalization step.", "label": "bug", "dup_of": null}
+{"id": 12, "title": "Broken link in the installation docs", "body": "The Getting started link on the install page returns 404.", "label": "bug", "dup_of": null}
+{"id": 13, "title": "Button overlaps text on small screens", "body": "On screens under 360px the Submit button covers the helper text. Screenshot attached.", "label": "bug", "dup_of": null}
+{"id": 14, "title": "Segfault when calling close() twice", "body": "Calling conn.close() a second time crashes the interpreter with a segmentation fault on Linux.", "label": "bug", "dup_of": null}
+{"id": 15, "title": "Webhook retries are sent forever after a 410 response", "body": "Our endpoint returns 410 Gone but the client keeps retrying every minute without stopping.", "label": "bug", "dup_of": null}
+{"id": 16, "title": "Wrong total in invoice when discount and tax both apply", "body": "Subtotal 100, discount 10 percent, tax 8 percent gives 98.80 but should be 97.20 because tax applies after the discount.", "label": "bug", "dup_of": null}
+{"id": 17, "title": "Unhandled exception in cron job kills the scheduler", "body": "One failing task raises and the scheduler thread exits. Other jobs stop running until restart.", "label": "bug", "dup_of": null}
+{"id": 18, "title": "Docker image fails to build on ARM", "body": "The pip install step fails with no matching distribution on aarch64. x86 builds fine.", "label": "bug", "dup_of": null}
+{"id": 19, "title": "Cannot delete a project when it has archived tasks", "body": "Delete button returns Foreign key constraint failed. Removing the archived tasks manually first works.", "label": "bug", "dup_of": null}
+{"id": 20, "title": "Cursor jumps to start of the input while typing", "body": "In the comment box, typing quickly makes the cursor jump to position 0. Happens on Firefox only.", "label": "bug", "dup_of": null}
+{"id": 21, "title": "Deprecation warning printed on every import", "body": "Importing the package prints a DeprecationWarning from distutils with Python 3.12, cluttering test output.", "label": "bug", "dup_of": null}
+{"id": 22, "title": "Notifications are sent twice for one comment", "body": "Each new comment triggers two identical emails. Started after last week's release.", "label": "bug", "dup_of": null}
+{"id": 23, "title": "Add support for exporting reports to PDF", "body": "It would be great to download reports as PDF in addition to CSV.", "label": "feature", "dup_of": null}
+{"id": 24, "title": "Please add a dark theme", "body": "A built-in dark theme would help for night usage. Many apps offer this now.", "label": "feature", "dup_of": null}
+{"id": 25, "title": "Support OAuth login with GitHub", "body": "We would like to let users sign in with their GitHub account instead of creating a password.", "label": "feature", "dup_of": null}
+{"id": 26, "title": "Feature request: keyboard shortcuts for common actions", "body": "Shortcuts like Ctrl+K for search and Ctrl+S for save would speed up daily work.", "label": "feature", "dup_of": null}
+{"id": 27, "title": "Allow custom retry intervals for webhooks", "body": "Make the retry schedule configurable instead of the fixed 1 minute.", "label": "feature", "dup_of": null}
+{"id": 28, "title": "Add a --dry-run flag to the CLI", "body": "A dry run mode that prints what would change without applying it would be very useful for scripts.", "label": "feature", "dup_of": null}
+{"id": 29, "title": "Bulk edit for tags", "body": "Selecting many items and adding or removing a tag in one step would save a lot of clicks.", "label": "feature", "dup_of": null}
+{"id": 30, "title": "Is it possible to add multi-language support?", "body": "We would love a way to translate the UI. Maybe an i18n layer with translation files.", "label": "feature", "dup_of": null}
+{"id": 31, "title": "Provide a Python type stub package", "body": "Type hints for the public API would improve editor autocompletion.", "label": "feature", "dup_of": null}
+{"id": 32, "title": "Add rate limit headers to API responses", "body": "Return X-RateLimit-Remaining and X-RateLimit-Reset so clients can back off properly.", "label": "feature", "dup_of": null}
+{"id": 33, "title": "Option to schedule posts for later", "body": "Let users pick a date and time to publish a post automatically.", "label": "feature", "dup_of": null}
+{"id": 34, "title": "Support Postgres as an alternative to SQLite", "body": "For larger deployments a Postgres backend would be much more suitable.", "label": "feature", "dup_of": null}
+{"id": 35, "title": "Export and import settings as JSON", "body": "Needed to move configuration between environments.", "label": "feature", "dup_of": null}
+{"id": 36, "title": "Add webhook support for task completion events", "body": "Please emit an event when a task is marked done so we can integrate with chat tools.", "label": "feature", "dup_of": null}
+{"id": 37, "title": "Allow drag and drop to reorder columns", "body": "Currently the column order is fixed. Drag and drop reordering would be nice.", "label": "feature", "dup_of": null}
+{"id": 38, "title": "Add an undo button for deletions", "body": "I accidentally deleted a project yesterday. A short undo window would help.", "label": "feature", "dup_of": null}
+{"id": 39, "title": "Proposal: plugin system for custom validators", "body": "I would like to register my own validation functions without forking. Something like entry points would work.", "label": "feature", "dup_of": null}
+{"id": 40, "title": "Show estimated time remaining on long uploads", "body": "A progress estimate next to the progress bar would be a nice touch.", "label": "feature", "dup_of": null}
+{"id": 41, "title": "Add Slack integration for alerts", "body": "Send alert notifications to a Slack channel.", "label": "feature", "dup_of": null}
+{"id": 42, "title": "Dashboard widget for weekly active users", "body": "Would like a chart on the home page showing weekly active users.", "label": "feature", "dup_of": null}
+{"id": 43, "title": "Make the sidebar collapsible", "body": "On laptops the sidebar takes too much space. An option to collapse it would help.", "label": "feature", "dup_of": null}
+{"id": 44, "title": "Support environment variable overrides for all config keys", "body": "Currently only some keys can be overridden. Please extend this to every key for container deployments.", "label": "feature", "dup_of": null}
+{"id": 45, "title": "How do I reset my password?", "body": "I forgot my password and cannot find the reset link. Where is it?", "label": "question", "dup_of": null}
+{"id": 46, "title": "How to configure HTTPS with a custom certificate?", "body": "Documentation mentions SSL but not the config keys. What settings do I need?", "label": "question", "dup_of": null}
+{"id": 47, "title": "What is the difference between the sync and async clients?", "body": "Both seem to do the same thing. When should I use which one?", "label": "question", "dup_of": null}
+{"id": 48, "title": "Does this library support Python 3.8?", "body": "Our environment is stuck on 3.8. Is it supported or should I pin an older version?", "label": "question", "dup_of": null}
+{"id": 49, "title": "Best way to run this behind nginx?", "body": "Looking for a recommended nginx config for production. Any example?", "label": "question", "dup_of": null}
+{"id": 50, "title": "How can I filter results by date range using the API?", "body": "I tried created_after but it is ignored. What is the correct parameter?", "label": "question", "dup_of": null}
+{"id": 51, "title": "Where are the logs stored by default?", "body": "I cannot find any log file after running the server. What is the default path?", "label": "question", "dup_of": null}
+{"id": 52, "title": "Can I use this with Django?", "body": "Is there an official integration or example for Django projects?", "label": "question", "dup_of": null}
+{"id": 53, "title": "How do I contribute a new translation?", "body": "I would like to help translate to Spanish. What is the process?", "label": "question", "dup_of": null}
+{"id": 54, "title": "What does the error code E102 mean?", "body": "I see E102 in the response but it is not in the docs. Can someone explain?", "label": "question", "dup_of": null}
+{"id": 55, "title": "Is there a limit on the number of projects per account?", "body": "Planning to create about 500 projects. Will this be a problem?", "label": "question", "dup_of": null}
+{"id": 56, "title": "How to migrate from version 1 to version 2?", "body": "Is there a guide listing breaking changes? I use custom plugins.", "label": "question", "dup_of": null}
+{"id": 57, "title": "Recommended way to store secrets?", "body": "Should API keys go in the config file or in environment variables?", "label": "question", "dup_of": null}
+{"id": 58, "title": "How to run the tests locally?", "body": "I cloned the repo but pytest fails to import modules. What steps am I missing?", "label": "question", "dup_of": null}
+{"id": 59, "title": "Which license does the project use?", "body": "Need to check compatibility for commercial use. Which license is it under?", "label": "question", "dup_of": null}
+{"id": 60, "title": "How can I increase the request timeout?", "body": "The default is 30 seconds and my queries need longer. Which option controls it?", "label": "question", "dup_of": null}
+{"id": 61, "title": "Example of using the batch endpoint?", "body": "The docs describe the batch endpoint but there is no sample request. Could someone share one?", "label": "question", "dup_of": null}
+{"id": 62, "title": "How do I enable debug logging?", "body": "I want to see the raw requests being sent. Is there a verbose flag?", "label": "question", "dup_of": null}
+{"id": 63, "title": "Does it work on Windows?", "body": "Does the CLI work on Windows 11 or only on Linux and macOS?", "label": "question", "dup_of": null}
+{"id": 64, "title": "How do I pass custom headers on every request?", "body": "I need to add an Authorization header globally. Is there a hook for that?", "label": "question", "dup_of": null}
+{"id": 65, "title": "What happens to my data when I delete my account?", "body": "Is the data erased immediately or kept for some period?", "label": "question", "dup_of": null}
+{"id": 66, "title": "Cannot get the example to work, am I doing something wrong?", "body": "I copied the quickstart code but get module not found. I installed with pip. Maybe I missed a step?", "label": "question", "dup_of": null}
+{"id": 67, "title": "500 error on login with special characters in password", "body": "Using accented characters and an emoji in the password gives a server error. ASCII passwords are fine.", "label": "bug", "dup_of": 2}
+{"id": 68, "title": "Exported CSV is missing the final record", "body": "The CSV I download has one record fewer than the table shows.", "label": "bug", "dup_of": 4}
+{"id": 69, "title": "Dark theme support", "body": "Is there any plan for a dark mode? The white interface is hard on the eyes at night.", "label": "feature", "dup_of": 24}
+{"id": 70, "title": "CLI dry run option", "body": "I would like a flag to preview the changes without applying them.", "label": "feature", "dup_of": 28}
+{"id": 71, "title": "Forgot password, where is the reset?", "body": "I cannot log in and there is no reset password link on the page.", "label": "question", "dup_of": 45}
+{"id": 72, "title": "Worker process memory keeps growing", "body": "RSS of the background worker increases steadily over a day until it gets killed for running out of memory.", "label": "bug", "dup_of": 3}
+{"id": 73, "title": "Change the default request timeout", "body": "How can I set a timeout longer than 30 seconds?", "label": "question", "dup_of": 60}
+{"id": 74, "title": "Duplicate email notifications for comments", "body": "I receive the same email twice whenever someone comments.", "label": "bug", "dup_of": 22}
+{"id": 75, "title": "Slow dashboard loading on large accounts", "body": "Dashboards with more than 5000 items take about 10 seconds to open. Smaller accounts are fine.", "label": "bug", "dup_of": null}
+{"id": 76, "title": "Dark mode toggle ignored in Firefox after reload", "body": "The theme resets to light after a page reload on Firefox. Safari keeps the setting.", "label": "bug", "dup_of": null}
